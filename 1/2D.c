@@ -1,6 +1,9 @@
 #include <stdio.h>
 
-typedef int matrix[2][2];
+#define MATRIX_ROWS 2
+#define MATRIX_COLS 2
+
+typedef int matrix[MATRIX_COLS][MATRIX_ROWS];
 
 matrix* matrixCross(matrix *p_first, matrix *p_second, matrix *p_out) {
     (*p_out)[0][0] = (*p_first)[0][0] * (*p_second)[0][0] + (*p_first)[0][1] * (*p_second)[1][0];
@@ -60,5 +63,30 @@ matrix* matrixPrint2x2(matrix *p_mat) {
 }
 
 int main() {
+    matrix added;
+    matrix m1 = { { 34.0f, 63.0f }, { 54.0f,  24.0f } };
+    matrix m2 = { { 3.0f, 423.0f }, { 153.0f, 252.0f, } };
+    puts("First matrix:");
+    matrixPrint2x2(&m1);
+    puts("Second matrix:");
+    matrixPrint2x2(&m2);
+    matrixAdd(&m1, &m2, &added);
+    puts("Sum:");
+    matrixPrint2x2(&added);	matrix m = { 34, 63, 54,  24, };
 
+    matrix t = { 0 };
+    puts("Original matrix:");
+    matrixPrint2x2(&m);
+    matrixTranspose(&m, &t);
+    puts("Transposed:");
+    matrixPrint2x2(&t);
+
+    matrix crossed;
+    puts("First matrix:");
+    matrixPrint2x2(&m1);
+    puts("Second matrix:");
+    matrixPrint2x2(&m2);
+    matrixCross(&m1, &m2, &crossed);
+    puts("Cross product:");
+    matrixPrint2x2(&crossed);
 }
