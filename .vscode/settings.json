@@ -1,0 +1,13 @@
+{
+    "files.associations": {
+        "*.asm": "asm-intel-x86-generic",
+        "*.s": "asm-intel-x86-generic",
+        "*.ts": "typescript",
+        "*.luac": "lua",
+        "*.qss": "css",
+        "*.qrc": "xml",
+        "*.md": "markdown",
+        "double.h": "c",
+        "matrix.h": "c"
+    }
+}
