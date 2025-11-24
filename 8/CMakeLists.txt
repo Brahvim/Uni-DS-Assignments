@@ -1,0 +1,5 @@
+project(2)
+include_directories(.)
+add_executable(Bubble Bubble.c)
+add_executable(Insert Insert.c)
+add_executable(Select Select.c)

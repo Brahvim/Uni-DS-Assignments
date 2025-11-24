@@ -1,5 +1,10 @@
-project(2)
+project(4)
 include_directories(.)
-add_executable(Bubble Bubble.c)
-add_executable(Insert Insert.c)
-add_executable(Select Select.c)
+
+function(nodes_executable p_name p_files)
+  add_executable(${p_name} Nodes.c ${p_files})
+endfunction()
+
+nodes_executable(Single Single.c)
+nodes_executable(Double Double.c)
+# nodes_executable(Circular Circular.c)

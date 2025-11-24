@@ -1,4 +1,4 @@
-project(7)
+project(3)
 include_directories(.)
-add_executable(Array Array.c)
-add_executable(LinkedList LinkedList.c)
+add_executable(Binary Binary.c)
+add_executable(Linear Linear.c)
