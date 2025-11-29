@@ -1,6 +1,4 @@
 cmake_minimum_required(VERSION 3.31.6)
-
-set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
-
+set(CMAKE_EXPORT_COMPILE_COMMANDS 1)
 project(UniDsAssignments)
-subdirs(1)
+subdirs(1 2 3)

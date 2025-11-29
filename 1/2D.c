@@ -1,92 +1,89 @@
 #include <stdio.h>
 
-#define MATRIX_ROWS 2
-#define MATRIX_COLS 2
+typedef float mat22_t[2][2];
 
-typedef int matrix[MATRIX_COLS][MATRIX_ROWS];
+mat22_t* mat22Cross(mat22_t *p_first, mat22_t *p_second, mat22_t *p_out) {
+	(*p_out)[0][0] = (*p_first)[0][0] * (*p_second)[0][0] + (*p_first)[0][1] * (*p_second)[1][0];
+	(*p_out)[0][1] = (*p_first)[0][0] * (*p_second)[0][1] + (*p_first)[0][1] * (*p_second)[1][1];
+	(*p_out)[1][0] = (*p_first)[1][0] * (*p_second)[0][0] + (*p_first)[1][1] * (*p_second)[1][0];
+	(*p_out)[1][1] = (*p_first)[1][0] * (*p_second)[0][1] + (*p_first)[1][1] * (*p_second)[1][1];
 
-matrix* matrixCross(matrix *p_first, matrix *p_second, matrix *p_out) {
-    (*p_out)[0][0] = (*p_first)[0][0] * (*p_second)[0][0] + (*p_first)[0][1] * (*p_second)[1][0];
-    (*p_out)[0][1] = (*p_first)[0][0] * (*p_second)[0][1] + (*p_first)[0][1] * (*p_second)[1][1];
-    (*p_out)[1][0] = (*p_first)[1][0] * (*p_second)[0][0] + (*p_first)[1][1] * (*p_second)[1][0];
-    (*p_out)[1][1] = (*p_first)[1][0] * (*p_second)[0][1] + (*p_first)[1][1] * (*p_second)[1][1];
-
-    return p_out;
+	return p_out;
 }
 
-matrix* matrixAdd(matrix *p_first, matrix *p_second, matrix *p_out) {
-    for (size_t i = 0; i < MATRIX_COLS; ++i) {
+mat22_t* mat22Add(mat22_t *p_first, mat22_t *p_second, mat22_t *p_out) {
+	for (size_t i = 0; i < 2; ++i) {
 
-        for (size_t j = 0; j < MATRIX_ROWS; ++j) {
+		for (size_t j = 0; j < 2; ++j) {
 
-            (*p_out)[i][j] = (*p_first)[i][j] + (*p_second)[i][j];
+			(*p_out)[i][j] = (*p_first)[i][j] + (*p_second)[i][j];
 
-        }
+		}
 
-    }
+	}
 
-    return p_out;
+	return p_out;
 }
 
-matrix* matrixTranspose(matrix *p_matrix, matrix *p_out) {
-    for (size_t i = 0; i < MATRIX_COLS; ++i) {
+mat22_t* mat22Transpose(mat22_t *p_matrix, mat22_t *p_out) {
+	for (size_t i = 0; i < 2; ++i) {
 
-        for (size_t j = 0; j < MATRIX_ROWS; ++j) {
+		for (size_t j = 0; j < 2; ++j) {
 
-            (*p_out)[i][j] = (*p_matrix)[j][i];
+			(*p_out)[i][j] = (*p_matrix)[j][i];
 
-        }
+		}
 
-    }
+	}
 
-    return p_out;
+	return p_out;
 }
 
-matrix* matrixPrint2x2(matrix *p_mat) {
+mat22_t* mat22Print(mat22_t *p_mat) {
 #define F " %.3f "
 #define S " ---        ---" // Middle: Pad space. Gap space, digits. Gap space, digits. Pad space.
 #define P "|" // "Pipe" :>
 #define N "\n"
-    printf(
-        S      		N
-        P   F F   P	N
-        P   F F   P	N
-        S          	N,
+	printf(
+		S      		N
+		P   F F   P	N
+		P   F F   P	N
+		S          	N,
 
-        (*p_mat)[0][0],
-        (*p_mat)[0][1],
-        (*p_mat)[1][0],
-        (*p_mat)[1][1]
-    );
+		(*p_mat)[0][0],
+		(*p_mat)[0][1],
+		(*p_mat)[1][0],
+		(*p_mat)[1][1]
+	);
 
-    return p_mat;
+	return p_mat;
 }
 
 int main() {
-    matrix added;
-    matrix m1 = { { 34.0f, 63.0f }, { 54.0f,  24.0f } };
-    matrix m2 = { { 3.0f, 423.0f }, { 153.0f, 252.0f, } };
-    puts("First matrix:");
-    matrixPrint2x2(&m1);
-    puts("Second matrix:");
-    matrixPrint2x2(&m2);
-    matrixAdd(&m1, &m2, &added);
-    puts("Sum:");
-    matrixPrint2x2(&added);	matrix m = { 34, 63, 54,  24, };
+	mat22_t added;
+	mat22_t m1 = { { 34.0f, 63.0f }, { 54.0f,  24.0f } };
+	mat22_t m2 = { { 3.0f, 423.0f }, { 153.0f, 252.0f, } };
+	puts("First matrix:");
+	mat22Print(&m1);
+	puts("Second matrix:");
+	mat22Print(&m2);
+	mat22Add(&m1, &m2, &added);
+	puts("Sum:");
+	mat22Print(&added);	mat22_t m = { 34, 63, 54,  24, };
 
-    matrix t = { 0 };
-    puts("Original matrix:");
-    matrixPrint2x2(&m);
-    matrixTranspose(&m, &t);
-    puts("Transposed:");
-    matrixPrint2x2(&t);
+	mat22_t t = { 0 };
+	puts("Original matrix:");
+	mat22Print(&m);
+	mat22Transpose(&m, &t);
+	puts("Transposed:");
+	mat22Print(&t);
 
-    matrix crossed;
-    puts("First matrix:");
-    matrixPrint2x2(&m1);
-    puts("Second matrix:");
-    matrixPrint2x2(&m2);
-    matrixCross(&m1, &m2, &crossed);
-    puts("Cross product:");
-    matrixPrint2x2(&crossed);
+	mat22_t crossed;
+	puts("First matrix:");
+	mat22Print(&m1);
+	puts("Second matrix:");
+	mat22Print(&m2);
+	mat22Cross(&m1, &m2, &crossed);
+	puts("Cross product:");
+	mat22Print(&crossed);
 }
