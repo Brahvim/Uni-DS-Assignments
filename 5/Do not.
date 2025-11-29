@@ -1,0 +1,18 @@
+extern int printf(const char *restrict __p_lpStr_FormatString__, ...);
+int 🔝 = -1;
+int 🗄️[6] = { 0 };
+#define 🫴(i) 🗄️[i]
+#define 🫧() 🗄️[🔝--]
+#define 🖨️(e) printf("%d ", e)
+#define 🫸(e) if (🔝 < 5) 🗄️[++🔝] = e
+#define 👥👥👥(i, x) for (int i = 🔝; i >= 0; i--) x
+int main() {
+	🫸(10); 🫸(20);	🫸(30);
+	👥👥👥(i, 🖨️(🫴(i)));
+	🫧();
+	👥👥👥(i, 🖨️(🫴(i)));
+	🫸(40); 🫸(50); 🫸(60);
+	👥👥👥(i, 🖨️(🫴(i)));
+	🫧(); 🫧();
+	👥👥👥(i, 🖨️(🫴(i)));
+}
