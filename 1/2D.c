@@ -41,15 +41,15 @@ mat22_t* mat22Transpose(mat22_t *p_matrix, mat22_t *p_out) {
 
 mat22_t* mat22Print(mat22_t *p_mat) {
 #define F " %.3f "
-#define S " ---        ---" // Middle: Pad space. Gap space, digits. Gap space, digits. Pad space.
-#define P "|" // "Pipe" :>
-#define N "\n"
-	printf(
-		S      		N
-		P   F F   P	N
-		P   F F   P	N
-		S          	N,
+#define H " ———        ———" // "Horizontal": Pad space. Gap space, digits. Gap space, digits. Pad space.
+#define P "|" // "Pipe" :>!
+#define N "\n" // Newline...
 
+	printf(
+		H           N
+		P   F F   P N
+		P   F F   P N
+		H           N,
 		(*p_mat)[0][0],
 		(*p_mat)[0][1],
 		(*p_mat)[1][0],
@@ -61,15 +61,15 @@ mat22_t* mat22Print(mat22_t *p_mat) {
 
 int main() {
 	mat22_t added;
-	mat22_t m1 = { { 34.0f, 63.0f }, { 54.0f,  24.0f } };
-	mat22_t m2 = { { 3.0f, 423.0f }, { 153.0f, 252.0f, } };
+	mat22_t m1 = { { 0.27f, 0.42f }, { 0.41f, 0.52f } };
+	mat22_t m2 = { { 0.36f, 0.67f }, { 1.01f, 0.33f } };
 	puts("First matrix:");
 	mat22Print(&m1);
 	puts("Second matrix:");
 	mat22Print(&m2);
 	mat22Add(&m1, &m2, &added);
 	puts("Sum:");
-	mat22Print(&added);	mat22_t m = { 34, 63, 54,  24, };
+	mat22Print(&added);	mat22_t m = { 0.3, 0.7, 0.2, 0.1 };
 
 	mat22_t t = { 0 };
 	puts("Original matrix:");
