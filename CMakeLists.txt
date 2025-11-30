@@ -3,4 +3,4 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS 1)
 project(UniDsAssignments)
 subdirs(1 2 3
         # 4
-        5 6)
+        5 6 7)

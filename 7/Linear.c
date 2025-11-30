@@ -1,21 +1,17 @@
 #include <stdio.h>
 
-int arr[] = {
-
-	5, 6, 7, 8, 10,
-
-};
+int arr[] = { 5, 6, 7, 8, 10, };
 
 int main() {
 	size_t arrayLength = sizeof(arr) / sizeof(arr[0]);
-	size_t n, id = -1;
+	size_t uin, id = -1;
 
 	printf("Please enter the element to linear-search the list for: ");
-	scanf("%zu", &n);
+	scanf("%zu", &uin);
 
 	for (size_t i = 0; i < arrayLength; i++) {
 
-		if (n == arr[i]) {
+		if (uin == arr[i]) {
 
 			id = i;
 
@@ -33,6 +29,4 @@ int main() {
 		printf("Element found! Index: `%d`.\n", id);
 
 	}
-
-	return 0;
 }

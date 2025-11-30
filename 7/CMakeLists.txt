@@ -1,4 +1,5 @@
 project(3)
 include_directories(.)
+add_executable(Hash Hash.c)
 add_executable(Binary Binary.c)
 add_executable(Linear Linear.c)
