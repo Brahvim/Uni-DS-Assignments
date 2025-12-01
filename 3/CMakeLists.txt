@@ -1,2 +1,2 @@
 project(3)
-add_executable(Circular Circular.c)
+add_executable(Double Double.c)
