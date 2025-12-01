@@ -1,12 +1,12 @@
-extern int printf(const char *restrict __p_lpStr_FormatString__, ...);
-int 🔝 = -1;
+extern int printf(const char *restrict __p_LPCWSTR_Printf_Fmt_Str__, ...);
+#define 👥👥👥(i, x) 				for (int i = 🔝; i >= 0; i--) x
+#define 🫸(e) 				if (🔝 < 5) 🗄️[++🔝] = e
+#define 🖨️(e) 			printf("%d ", e)
+#define 🫧() 		🗄️[🔝--]
+#define 👈(i) 	🗄️[i]
 int 🗄️[6] = { 0 };
-#define 👈(i) 🗄️[i]
-#define 🫧() 🗄️[🔝--]
-#define 🖨️(e) printf("%d ", e)
-#define 🫸(e) if (🔝 < 5) 🗄️[++🔝] = e
-#define 👥👥👥(i, x) for (int i = 🔝; i >= 0; i--) x
-int main() {
+int 🔝 = -1;
+main() {
 	🫸(10); 🫸(20);	🫸(30);
 	👥👥👥(i, 🖨️(👈(i)));
 	🫧();

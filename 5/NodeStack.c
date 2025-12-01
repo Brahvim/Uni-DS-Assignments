@@ -1,18 +1,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-struct CNode { int data; struct CNode *next; };
-struct CNode *g_stackTop = NULL;
+struct SNode { int data; struct SNode *next; };
+struct SNode *g_stackTop = NULL;
 
 void stackPush(int const p_data) {
-	struct CNode *node = malloc(sizeof(struct CNode));
+	struct SNode *node = malloc(sizeof(struct SNode));
 	node->next = g_stackTop;
 	node->data = p_data;
 	g_stackTop = node;
 }
 
 void stackDump() {
-	for (struct CNode *node = g_stackTop; !!node; node = node->next) { // JavaScript convention.
+	for (struct SNode *node = g_stackTop; !!node; node = node->next) { // JavaScript convention.
 
 		printf("%d ", node->data);
 

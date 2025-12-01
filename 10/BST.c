@@ -113,12 +113,11 @@ int main() {
 
 	printf("Inorder traversal: ");
 	bstInorder(tree);
-	printf("\n");
+	putchar('\n');
 	printf("Preorder traversal: ");
 	bstPreOrder(tree);
-	printf("\n");
+	putchar('\n');
 	printf("Postorder traversal: ");
 	bstPostOrder(tree);
-	printf("\n");
+	putchar('\n');
 }
-	

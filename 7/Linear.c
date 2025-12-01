@@ -1,15 +1,15 @@
 #include <stdio.h>
 
-int arr[] = { 5, 6, 7, 8, 10, };
+int arr[] = { 5, 6, 7, 8, 10 };
 
 int main() {
-	size_t arrayLength = sizeof(arr) / sizeof(arr[0]);
-	size_t uin, id = -1;
+	int arrayLength = sizeof(arr) / sizeof(arr[0]);
+	int uin, id = -1;
 
 	printf("Please enter the element to linear-search the list for: ");
-	scanf("%zu", &uin);
+	scanf("%d", &uin);
 
-	for (size_t i = 0; i < arrayLength; i++) {
+	for (int i = 0; i < arrayLength; i++) {
 
 		if (uin == arr[i]) {
 

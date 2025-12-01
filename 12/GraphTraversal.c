@@ -89,4 +89,5 @@ int main() {
 	dfs(nodes[2], LEN);
 	printf("BFS: ");
 	bfs(nodes[2], LEN);
+#undef LEN
 }

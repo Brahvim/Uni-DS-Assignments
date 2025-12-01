@@ -3,7 +3,6 @@
 int main() {
 	int arr[] = { 5, 8, 1, 6, 2, 3, 4 };
 	int const len = sizeof(arr) / sizeof(arr[0]);
-	int const max = len - 1;
 
 	puts("Elements in the array:");
 	for (int i = 0; i < len; ++i) {
